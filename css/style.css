@@ -1,0 +1,653 @@
+/*
+ * style.css
+ * Global styles, layout, responsiveness, and animations.
+ */
+
+/* === RESET & UTILITIES === */
+:root {
+    --primary-color: #F467B0; /* Blue */
+    --secondary-color: #4190f8; /* Blue */
+    --accent-color: #4190f8; /* Pink */
+    --dark-bg: #212529; /* Dark grey/black for nav/footer */
+    --light-bg: #e5e5e5; /* Light grey for main background */
+    --text-color: #000000;
+    --white: #fff;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --transition-speed: 0.3s;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--dark-bg);
+}
+
+.highlight {
+    color: var(--secondary-color);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color var(--transition-speed), transform 0.1s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* === HEADER & NAVIGATION (Shared) === */
+#main-nav {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#main-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: var(--white);
+}
+
+#main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+#main-nav ul li a {
+    color: var(--white);
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    transition: background-color var(--transition-speed);
+}
+
+#main-nav ul li a:hover,
+#main-nav ul li a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--secondary-color);
+}
+
+/* === FOOTER (Shared) === */
+footer {
+    background-color: var(--dark-bg);
+    color: #ccc;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.5em;
+    margin-left: 15px;
+    transition: color var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* === PAGE 1: HOME (index.html) === */
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    /* Dark overlay for text readability */
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    color: var(--white);
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* --- Article Section --- */
+.article-section {
+    padding: 60px 20px;
+    max-width: 900px;
+}
+
+.section-title {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-align: center;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.content-block {
+    margin-bottom: 50px;
+    padding: 20px;
+    border-left: 5px solid var(--secondary-color);
+    background-color: var(--white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.content-block h3 {
+    color: var(--dark-bg);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+.visual-placeholder, .chart-container {
+    margin: 30px 0;
+    background-color: #eee;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    border: 1px dashed #ccc;
+}
+
+.visual-placeholder .caption, .chart-container .caption {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* --- Parallax Effect --- */
+.parallax-section {
+    min-height: 400px;
+    background-attachment: fixed; /* Key to Parallax */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    margin: 40px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parallax-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.parallax-overlay h4 {
+    color: var(--white);
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    text-align: center;
+}
+
+.parallax-1 { 
+    background-image: url('../assets/images/paralla-1.jpg'); 
+}
+.parallax-2 { 
+    background-image: url('../assets/images/parallax-2.jpg'); 
+}
+
+
+/* === PAGE 2: CAR MARKET EXPLORER (market.html) === */
+
+.market-page .page-header {
+    text-align: center;
+    padding: 50px 0 30px;
+}
+
+/* --- Comparison Bar --- */
+.comparison-bar {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.comparison-bar h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.selected-tiles {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.selected-tile {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--transition-speed);
+}
+
+.selected-tile:hover {
+    background-color: #0056b3;
+}
+
+.comparison-chart-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.key-metrics {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.key-metrics h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+/* --- News Panel --- */
+.news-panel {
+    grid-column: 1 / -1; /* Span full width on mobile/tablet */
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.news-panel .toggle-news {
+    width: 100%;
+    background-color: #555;
+    color: var(--white);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color var(--transition-speed);
+}
+
+.news-panel .toggle-news:hover {
+    background-color: #666;
+}
+
+.news-content {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out, opacity 0.3s;
+    overflow: hidden;
+    padding: 0 15px;
+}
+
+.news-content.open {
+    max-height: 500px; /* Large enough to cover content */
+    opacity: 1;
+    padding: 15px;
+}
+
+.news-content article {
+    border-bottom: 1px solid #444;
+    padding: 10px 0;
+}
+
+.news-content article:last-child {
+    border-bottom: none;
+}
+
+.news-content h4 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+/* --- Explorer Grid --- */
+.explorer-grid {
+    padding: 40px 20px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color var(--transition-speed);
+}
+
+#search-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.company-tile {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+    overflow: hidden;
+}
+
+.company-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.company-tile.selected {
+    border-color: var(--secondary-color);
+    background-color: #e6ffe6;
+}
+
+.tile-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.sparkline-chart-container {
+    height: 40px;
+    margin: 10px 0;
+}
+
+.change-indicator {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.change-indicator.up {
+    color: var(--secondary-color); /* Green */
+}
+
+.change-indicator.down {
+    color: #dc3545; /* Red */
+}
+
+
+/* === PAGE 3: CAR COMMUNITY TRENDS (trends.html) === */
+
+.trends-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0;
+}
+
+@media (min-width: 800px) {
+    .trends-layout {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+.trends-analysis {
+    padding: 20px 0;
+}
+
+.trend-controls {
+    margin-bottom: 20px;
+}
+
+#country-select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+/* === PAGE 4: CAR COMPANY LINKS (links.html) === */
+
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* 3-5 columns */
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.logo-button {
+    display: block;
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect: Slightly enlarge and subtle glow/drop shadow */
+.logo-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--accent-color), 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo-button img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    max-height: 80px; /* Standardize logo size */
+    object-fit: contain;
+}
+
+/* === PAGE 5: BIBLIOGRAPHY & CONTACT (bibliography.html) === */
+
+.contact-page {
+    padding-top: 50px;
+    max-width: 800px;
+}
+
+.contact-info, .bibliography {
+    padding: 20px 0;
+}
+
+.contact-info p {
+    margin: 5px 0;
+}
+
+.source-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.source-list li {
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* === ANIMATIONS (Global) === */
+
+/* --- Scroll Fade-In --- */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animation delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* --- Micro-Interaction: Tile Click (market.js will add this class) --- */
+.tile-click-animate {
+    animation: tile-pop 0.3s ease-in-out;
+}
+
+@keyframes tile-pop {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+    50% { transform: scale(1.03); box-shadow: 0 0 20px var(--primary-color); }
+    100% { transform: scale(1); box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+}
+
+/* === RESPONSIVENESS (Mobile First) === */
+@media (max-width: 768px) {
+    /* Navigation */
+    #main-nav .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #main-nav .logo {
+        margin-bottom: 10px;
+    }
+
+    #main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #main-nav ul li a {
+        display: block;
+        padding: 10px 0;
+        margin: 0;
+    }
+
+    /* Hero */
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1.2em;
+    }
+
+    /* Article */
+    .article-section {
+        padding: 30px 15px;
+    }
+    
+    .parallax-section {
+        background-attachment: scroll; /* Disable parallax on mobile for performance/compatibility */
+        min-height: 250px;
+    }
+
+    /* Market Explorer */
+    .comparison-chart-area {
+        grid-template-columns: 1fr; /* Stack chart and metrics */
+    }
+
+    /* Footer */
+    footer .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+    .company-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

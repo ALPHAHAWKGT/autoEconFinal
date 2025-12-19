@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Trends | Cars, Economics, and the Health of a Nation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">Auto<span class="highlight">Econ</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="trends.html" class="active">Community Trends</a></li>
+                <li><a href="links.html">Company Hub</a></li>
+                <li><a href="bibliography.html">Sources & Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="trends-page container">
+        <header class="page-header fade-in-up">
+            <h1>Car Community Trends: Powertrain Adoption</h1>
+            <p>Visualizing the global shift in vehicle technology and its economic implications.</p>
+        </header>
+
+        <section class="chart-section trends-layout">
+            <div class="chart-container fade-in-up">
+                <h2>Current Global Powertrain Distribution (Q4 2025 Est.)</h2>
+                <canvas id="powertrainPieChart"></canvas>
+            </div>
+
+            <div class="chart-container fade-in-up delay-1">
+                <h2>Powertrain Trendlines (2015-2025)</h2>
+                <div class="trend-controls">
+                    <label for="country-select">Compare Region/Country:</label>
+                    <select id="country-select">
+                        <option value="global">Global</option>
+                        <option value="usa">USA</option>
+                        <option value="eu">European Union</option>
+                        <option value="china">China</option>
+                    </select>
+                </div>
+                <canvas id="powertrainLineChart"></canvas>
+            </div>
+        </section>
+
+        <section class="trends-analysis">
+            <h2 class="section-title fade-in-up">Economic Analysis of Automotive Trends</h2>
+
+            <article class="content-block fade-in-up">
+                <h3>EV Adoption and GDP</h3>
+                <p>
+                    The speed of <strong>Electric Vehicle (EV) adoption</strong> is a strong indicator of national wealth and government policy. Higher GDP per capita and significant public investment (subsidies, charging infrastructure) correlate directly with faster EV uptake, signaling a healthy economy capable of funding the transition.
+                </p>
+            </article>
+
+            <article class="content-block fade-in-up delay-1">
+                <h3>Fuel Type and Consumer Income</h3>
+                <p>
+                    The move from traditional <strong>Gasoline/Diesel</strong> to newer powertrains often reflects rising <strong>consumer income</strong>. Early adopters of expensive technologies like EVs or Hydrogen vehicles typically belong to higher-income brackets, while reliance on traditional fuels can indicate economic constraints.
+                </p>
+            </article>
+
+            <article class="content-block fade-in-up delay-2">
+                <h3>CPI Links to Gasoline/Diesel Cars</h3>
+                <p>
+                    The operating costs of gasoline and diesel cars, particularly fuel prices, are a major component of the <strong>Consumer Price Index (CPI)</strong>. High dependency on these vehicles makes the national economy highly sensitive to global oil price shocks, impacting inflation and purchasing power.
+                </p>
+            </article>
+
+            <article class="content-block fade-in-up delay-3">
+                <h3>Workforce and Investment Trends</h3>
+                <p>
+                    The shift to electric powertrains requires massive <strong>retooling investment</strong> in factories and a significant change in the <strong>automotive workforce</strong> skill set. Trends here show where global capital is flowing and the future health of manufacturing employment.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AutoEcon Project. All rights reserved. | <a href="bibliography.html">Bibliography & Contact</a></p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="js/data/trendData.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/trends.js"></script>
+</body>
+</html>

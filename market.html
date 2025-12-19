@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Explorer | Cars, Economics, and the Health of a Nation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-autocolors"></script>
+</head>
+<body>
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">Auto<span class="highlight">Econ</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="trends.html">Community Trends</a></li>
+                <li><a href="links.html">Company Hub</a></li>
+                <li><a href="bibliography.html">Sources & Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="market-page">
+        <header class="page-header container fade-in-up">
+            <h1>Car Market Explorer</h1>
+            <p>Compare global automotive companies and regional market data side-by-side.</p>
+        </header>
+
+        <section id="comparison-bar" class="comparison-bar">
+            <div class="container">
+                <h2>Selected Comparisons: (<span id="selected-count">0</span>/5)</h2>
+                <div id="selected-tiles-container" class="selected-tiles">
+                    </div>
+                <div id="comparison-chart-area" class="comparison-chart-area">
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                    <div id="key-metrics" class="key-metrics">
+                        <h3>Key Metrics Overview</h3>
+                        <p>Total Production Index (Avg): <span id="metric-production">-</span></p>
+                        <p>Average YoY Change: <span id="metric-yoy">-</span></p>
+                        <p>Market Cap Total: <span id="metric-marketcap">-</span></p>
+                    </div>
+                    <div id="news-panel" class="news-panel">
+                        <button class="toggle-news">News Feed (Click to Toggle)</button>
+                        <div class="news-content">
+                            <article>
+                                <h4>Q3 Earnings Surpass Expectations</h4>
+                                <p>Report: Strong demand in the EV segment drives unexpected growth for selected company.</p>
+                            </article>
+                            <article>
+                                <h4>Supply Chain Headwinds Persist</h4>
+                                <p>Report: Global chip shortages continue to impact production volumes across the comparison group.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="explorer-grid container">
+            <input type="text" id="search-input" placeholder="Search companies or countries..." class="fade-in-up">
+            
+            <div id="company-grid" class="company-grid">
+                <p>Loading market data...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div id="news-drawer" class="news-drawer-hidden">
+            <div class="news-header">
+                <h2 id="news-title">Latest News for Selected Companies</h2>
+                 <button id="close-news-btn" class="btn primary">Close</button>
+        </div>
+    <div id="news-feed-container" class="news-feed-container">
+        </div>
+</div>
+    </footer>
+    
+    <script src="js/data/marketData.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/market.js"></script>
+</body>
+</html>

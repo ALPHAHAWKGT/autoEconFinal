@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Cars, Economics, and the Health of a Nation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">Auto<span class="highlight">Econ</span></a>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="trends.html">Community Trends</a></li>
+                <li><a href="links.html">Company Hub</a></li>
+                <li><a href="bibliography.html">Sources & Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero" style="background-image: url('assets/images/hero.jpg');">
+            <div class="hero-content">
+                <h1 class="fade-in-up">Cars, Economics, and the Health of a Nation</h1>
+                <p class="fade-in-up delay-2">
+                    An interactive visual project on how the automotive industry reflects core macroeconomic indicators.
+                </p>
+                <a href="#article-start" class="btn primary">Start Exploring</a>
+            </div>
+        </header>
+
+        <section id="article-start" class="article-section container">
+            <h2 class="section-title fade-in-up">How Can Cars Be an Indicator of Economic Health?</h2>
+            
+            <article class="content-block">
+                <h3 class="fade-in-up">Cars in the Circular Flow Model</h3>
+                <p class="fade-in-up">
+                    The automotive sector is a critical component of the <strong>Circular Flow Model</strong>. Households provide labor and purchase cars (consumption), while firms (automakers) produce goods and services, paying wages and investing in capital (investment). The government collects taxes and invests in infrastructure that supports car use. A slowdown in car sales or production ripples through all sectors.
+                </p>
+                <div class="visual-wrapper fade-in-up">
+                    <img src="assets/images/circular-flow.png" alt="Diagram of the Circular Flow Model with the Automotive Industry highlighted" class="content-image">
+                    <p class="caption">The Circular Flow Model showing auto industry's role in household consumption and firm production.</p>
+                </div>
+                </article>
+
+            <article class="content-block">
+                <h3 class="fade-in-up">Cars and GDP Contribution</h3>
+                <div class="parallax-section parallax-1 fade-in-up" style="background-image: url('assets/images/parallax-1.jpg');">
+                    <div class="parallax-overlay">
+                        <h4>Manufacturing is Key to National Output</h4>
+                    </div>
+                </div>
+                <p class="fade-in-up">
+                    Car manufacturing, sales, and related services (insurance, fuel, repairs) contribute significantly to a nation's <strong>Gross Domestic Product (GDP)</strong>. Fluctuations in automotive output are highly correlated with changes in overall GDP, making the industry a robust leading or coincident indicator.
+                </p>
+                <div class="chart-container fade-in-up">
+                    <canvas id="gdpAutoChart"></canvas>
+                    <p class="caption">Comparison of National GDP Growth vs. Automotive Output Index (Placeholder Data).</p>
+                </div>
+            </article>
+
+            <article class="content-block">
+                <h3 class="fade-in-up">Car Prices and Supply & Demand</h3>
+                <p class="fade-in-up">
+                    Changes in <strong>car prices</strong> reflect the balance of <strong>Supply and Demand</strong>. High prices during periods of low interest rates and high consumer confidence indicate strong demand. Conversely, large inventories and dealer incentives can signal a drop in consumer willingness to spend, often preceding economic contraction.
+                </p>
+                <div class="visual-wrapper fade-in-up">
+                    <img src="assets/images/supply-demand.png" alt="Curve showing how price shifts with changes in supply and demand for new vehicles." class="content-image">
+                    <p class="caption">Curve showing how price shifts with changes in supply and demand for new vehicles.</p>
+                </div>
+                </article>
+
+            <article class="content-block">
+                <h3 class="fade-in-up">Automotive Employment and Unemployment Rates</h3>
+                <div class="parallax-section parallax-2 fade-in-up" style="background-image: url('assets/images/parallax-2.jpg');">
+                    <div class="parallax-overlay">
+                        <h4>Jobs from Factory Floor to Sales Lot</h4>
+                    </div>
+                </div>
+                <p class="fade-in-up">
+                    The automotive industry directly employs millions in manufacturing, design, sales, and maintenance. This vast workforce means automotive <strong>employment data</strong> is tightly linked to national <strong>unemployment rates</strong> and wage growth, providing immediate insight into labor market health.
+                </p>
+            </article>
+
+             <article class="content-block">
+                <h3 class="fade-in-up">Consumer Confidence and Car Sales</h3>
+                <p class="fade-in-up">
+                    Buying a car is a major, often financed, purchase. As such, <strong>car sales</strong> are an excellent proxy for <strong>Consumer Confidence</strong>. When consumers feel secure about their future income and the economy, they are more willing to take on long-term debt for a new vehicle, making sales a leading indicator.
+                </p>
+            </article>
+            
+            <article class="content-block">
+                <h3 class="fade-in-up">Why Cars Predict Economic Cycles</h3>
+                <p class="fade-in-up">
+                    Because car purchases are large, discretionary, and often financed, they are one of the first expenditures consumers cut during uncertainty and one of the first to rebound during a recovery. This sensitivity makes the automotive sector highly cyclical and one of the best predictors of wider economic <strong>recessions and expansions</strong>.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AutoEcon Project. All rights reserved. | <a href="bibliography.html">Bibliography & Contact</a></p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Placeholder Chart for index.html
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('gdpAutoChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'National GDP Growth (%)',
+                            data: [2.3, -3.5, 5.9, 2.1, 2.5, 1.5],
+                            borderColor: '#007bff',
+                            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                            tension: 0.3,
+                            fill: true,
+                        }, {
+                            label: 'Automotive Output Index Change (%)',
+                            data: [-3.1, -15.0, 3.4, 9.7, 5.5, -0.7],
+                            borderColor: '#28a745',
+                            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                            tension: 0.3,
+                            fill: true,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: false,
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                title: {
+                                    display: true,
+                                    text: 'Year-over-Year Change (%)',
+                                    color: 'black' // Added for dark mode visibility
+                                },
+                                ticks: {
+                                    color: 'black' // Added for dark mode visibility
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)' // Added for dark mode visibility
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: 'black' // Added for dark mode visibility
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)' // Added for dark mode visibility
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
